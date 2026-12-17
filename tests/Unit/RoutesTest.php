@@ -7,30 +7,21 @@ use MichaelJennings\RouteGuards\Tests\Fixtures\TestGuard;
 
 class RoutesTest extends TestCase
 {
-    /**
-     * @test
-     */
-    public function itAddsTheGuardToTheRoute()
+    public function testItAddsTheGuardToTheRoute()
     {
         $route = Route::get('test')->guard(TestGuard::class);
 
         $this->assertEquals([TestGuard::class], $route->action['guard']);
     }
 
-    /**
-     * @test
-     */
-    public function itAddsTheGuardWithABinding()
+    public function testItAddsTheGuardWithABinding()
     {
         $route = Route::get('test')->guard(TestGuard::class, 'test');
 
         $this->assertEquals(['test' => TestGuard::class], $route->action['guard']);
     }
 
-    /**
-     * @test
-     */
-    public function itAddsMultipleGuards()
+    public function testItAddsMultipleGuards()
     {
         $route = Route::get('test')->guard(TestGuard::class, 'foo')->guard(TestGuard::class, 'bar');
 
@@ -40,20 +31,14 @@ class RoutesTest extends TestCase
         ], $route->action['guard']);
     }
 
-    /**
-     * @test
-     */
-    public function itAddsAGuardThroughTheAction()
+    public function testItAddsAGuardThroughTheAction()
     {
         $route = Route::get('test', ['guard' => TestGuard::class]);
 
         $this->assertEquals(TestGuard::class, $route->action['guard']);
     }
 
-    /**
-     * @test
-     */
-    public function itAddsAGuardForABindingThroughTheAction()
+    public function testItAddsAGuardForABindingThroughTheAction()
     {
         $route = Route::get('test', ['guard' => ['test' => TestGuard::class]]);
 

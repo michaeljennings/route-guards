@@ -10,10 +10,7 @@ use Mockery;
 
 class RouteGuardTest extends TestCase
 {
-    /**
-     * @test
-     */
-    public function itPassesAuthorization()
+    public function testItPassesAuthorization()
     {
         $route = Mockery::mock(Route::class);
 
@@ -27,13 +24,10 @@ class RouteGuardTest extends TestCase
             }
         };
 
-        $guard->guard($route);
+        $this->assertNull($guard->guard($route));
     }
 
-    /**
-     * @test
-     */
-    public function itThrowsAnAuthorizationException()
+    public function testItThrowsAnAuthorizationException()
     {
         $this->expectException(AuthorizationException::class);
 
@@ -49,13 +43,10 @@ class RouteGuardTest extends TestCase
             }
         };
 
-        $guard->guard($route);
+        $this->assertNull($guard->guard($route));
     }
 
-    /**
-     * @test
-     */
-    public function itAuthorizesUsingTheControllerMethodName()
+    public function testItAuthorizesUsingTheControllerMethodName()
     {
         $route = Mockery::mock(Route::class);
 
@@ -74,13 +65,10 @@ class RouteGuardTest extends TestCase
             }
         };
 
-        $guard->guard($route);
+        $this->assertNull($guard->guard($route));
     }
 
-    /**
-     * @test
-     */
-    public function itUsesTheDefaultNameIfThereIsNotAUses()
+    public function testItUsesTheDefaultNameIfThereIsNotAUses()
     {
         $route = Mockery::mock(Route::class);
 
@@ -94,13 +82,10 @@ class RouteGuardTest extends TestCase
             }
         };
 
-        $guard->guard($route);
+        $this->assertNull($guard->guard($route));
     }
 
-    /**
-     * @test
-     */
-    public function itThrowsACustomAuthorizationException()
+    public function testItThrowsACustomAuthorizationException()
     {
         $this->expectException(Exception::class);
 
@@ -121,13 +106,10 @@ class RouteGuardTest extends TestCase
             }
         };
 
-        $guard->guard($route);
+        $this->assertNull($guard->guard($route));
     }
 
-    /**
-     * @test
-     */
-    public function itAuthorisesARouteBinding()
+    public function testItAuthorisesARouteBinding()
     {
         $route = Mockery::mock(Route::class);
 
@@ -141,13 +123,10 @@ class RouteGuardTest extends TestCase
             }
         };
 
-        $guard->guard($route, 'test');
+        $this->assertNull($guard->guard($route, 'test'));
     }
 
-    /**
-     * @test
-     */
-    public function itBindsToTheFirstParameterIfABindingIsNotSpecified()
+    public function testItBindsToTheFirstParameterIfABindingIsNotSpecified()
     {
         $route = Mockery::mock(Route::class);
 
@@ -162,13 +141,10 @@ class RouteGuardTest extends TestCase
             }
         };
 
-        $guard->guard($route);
+        $this->assertNull($guard->guard($route));
     }
 
-    /**
-     * @test
-     */
-    public function itDoesNotBindIfThereIsMoreThanOneParameter()
+    public function testItDoesNotBindIfThereIsMoreThanOneParameter()
     {
         $route = Mockery::mock(Route::class);
 
@@ -182,7 +158,7 @@ class RouteGuardTest extends TestCase
             }
         };
 
-        $guard->guard($route);
+        $this->assertNull($guard->guard($route));
     }
 
     /**

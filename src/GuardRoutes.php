@@ -37,7 +37,7 @@ class GuardRoutes
      * @param string|null $binding
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
-    protected function guard(Route $route, string $class, string $binding = null): void
+    protected function guard(Route $route, string $class, ?string $binding = null): void
     {
         /** @var RouteGuard $guard */
         $guard = app($class);
