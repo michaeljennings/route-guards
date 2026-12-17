@@ -14,7 +14,7 @@ class RouteGuardServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        Route::macro('guard', function (string $guard, string $binding = null) {
+        Route::macro('guard', function (string $guard, ?string $binding = null) {
             if (! isset($this->action['guard'])) {
                 $this->action['guard'] = [];
             }

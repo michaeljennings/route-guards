@@ -21,48 +21,44 @@ class GuardRoutesTest extends TestCase
         $this->middleware = app(GuardRoutes::class);
     }
 
-    /**
-     * @test
-     */
-    public function itPassesUsingAGuard()
+    public function testItPassesUsingAGuard()
     {
         $request = $this->mockRequest(TestGuard::class, 'TestController@passes');
 
-        $this->middleware->handle($request, function() {});
+        $this->assertSame('passed', $this->middleware->handle($request, function () {
+            return 'passed';
+        }));
     }
 
-    /**
-     * @test
-     */
-    public function itFailsUsingAGuard()
+    public function testItFailsUsingAGuard()
     {
         $this->expectException(AuthorizationException::class);
 
         $request = $this->mockRequest(TestGuard::class, 'TestController@fails');
 
-        $this->middleware->handle($request, function() {});
+        $this->assertSame('passed', $this->middleware->handle($request, function () {
+            return 'passed';
+        }));
     }
 
-    /**
-     * @test
-     */
-    public function itPassesUsingAnArrayOfGuards()
+    public function testItPassesUsingAnArrayOfGuards()
     {
         $request = $this->mockRequest(['test' => TestGuard::class], 'TestController@passes');
 
-        $this->middleware->handle($request, function() {});
+        $this->assertSame('passed', $this->middleware->handle($request, function () {
+            return 'passed';
+        }));
     }
 
-    /**
-     * @test
-     */
-    public function itFailsUsingAClassName()
+    public function testItFailsUsingAClassName()
     {
         $this->expectException(AuthorizationException::class);
 
         $request = $this->mockRequest(['test' => TestGuard::class], 'TestController@fails');
 
-        $this->middleware->handle($request, function() {});
+        $this->assertSame('passed', $this->middleware->handle($request, function () {
+            return 'passed';
+        }));
     }
 
     protected function mockRequest($guards, string $method = 'authorize')

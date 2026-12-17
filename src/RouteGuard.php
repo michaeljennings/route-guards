@@ -21,7 +21,7 @@ class RouteGuard
      * @param string|null $binding
      * @throws AuthorizationException
      */
-    public function guard(Route $route, string $binding = null): void
+    public function guard(Route $route, ?string $binding = null): void
     {
         $method = $this->getMethod($route);
         $resource = $this->getResource($route, $binding);
@@ -63,7 +63,7 @@ class RouteGuard
      * @param string|null $binding
      * @return object|string|null
      */
-    protected function getResource(Route $route, string $binding = null)
+    protected function getResource(Route $route, ?string $binding = null)
     {
         if (! $binding) {
             $parameters = $route->parameters();
