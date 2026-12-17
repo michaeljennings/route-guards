@@ -1,15 +1,36 @@
 # Route Guards
 
+## Requirements
+
+Route Guards 1.x requires PHP 8.3 or later and Illuminate Auth and Routing 12 or later. The CI matrix covers Laravel 12 on PHP 8.3–8.5 and Laravel 13 on PHP 8.3–8.6. Composer allows future Laravel releases to resolve without changing the package's minimum constraints.
+
+### Upgrading from 0.x
+
+Upgrade your application to PHP 8.3 and Laravel 12 or later before installing Route Guards 1.x. Existing guard registration, binding and authorization behavior is preserved.
+
 ## Installation
 
 To install the package run
 
 ```
-composer require michaeljennings/route-guards
+composer require "michaeljennings/route-guards:^1.0"
 ```
 
-Once the package is installed, add the `MichaelJennings\RouteGuards\GuardRoutes` middleware to you `App\Http\Kernel.php`, 
-if you are using model bindings makes ure to register it after the `SubstituteBinding` middleware.
+Add the `MichaelJennings\RouteGuards\GuardRoutes` middleware to your application after the `SubstituteBindings` middleware if you use route model binding. For applications using the modern Laravel bootstrap structure, append it to the web middleware group in `bootstrap/app.php`.
+
+```php
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Middleware;
+use MichaelJennings\RouteGuards\GuardRoutes;
+
+return Application::configure(basePath: dirname(__DIR__))
+    ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->web(append: [GuardRoutes::class]);
+    })
+    ->create();
+```
+
+For applications with an existing `App\Http\Kernel.php`, register the middleware in the corresponding group.
 
 ```php
 protected $middlewareGroups = [
